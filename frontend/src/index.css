@@ -1,0 +1,99 @@
+/* ═══════════════════════════════════════════════════════
+   SENTINEL EYE — Global Styles
+   Theme: Military / Tactical Dark — sharp, utilitarian, high-contrast
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  /* Core palette */
+  --bg-base:        #080c10;
+  --bg-surface:     #0d1318;
+  --bg-elevated:    #121a22;
+  --bg-card:        #0f1820;
+  --bg-input:       #0a1219;
+
+  /* Accent — tactical red */
+  --accent:         #e03030;
+  --accent-dim:     #a02020;
+  --accent-glow:    rgba(224, 48, 48, 0.18);
+
+  /* Secondary accent — electric cyan */
+  --cyan:           #00d4ff;
+  --cyan-dim:       #0099bb;
+  --cyan-glow:      rgba(0, 212, 255, 0.12);
+
+  /* Status */
+  --success:        #22c55e;
+  --warning:        #f59e0b;
+  --danger:         #ef4444;
+  --info:           #3b82f6;
+
+  /* Text */
+  --text-primary:   #e8edf2;
+  --text-secondary: #7a909f;
+  --text-muted:     #3d5260;
+  --text-accent:    #00d4ff;
+
+  /* Borders */
+  --border:         #1a2d3a;
+  --border-bright:  #2a4055;
+  --border-accent:  rgba(0, 212, 255, 0.3);
+
+  /* Typography */
+  --font-display:   'Rajdhani', sans-serif;
+  --font-mono:      'Share Tech Mono', monospace;
+  --font-body:      'Inter', sans-serif;
+
+  /* Spacing */
+  --sidebar-w:      240px;
+  --topbar-h:       60px;
+
+  /* Shadows */
+  --shadow-card:    0 4px 24px rgba(0,0,0,0.4);
+  --shadow-glow-r:  0 0 20px rgba(224,48,48,0.25);
+  --shadow-glow-c:  0 0 20px rgba(0,212,255,0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan-dim); }
+
+/* Utility */
+.mono { font-family: var(--font-mono); }
+.display { font-family: var(--font-display); }
+
+/* Scan-line animation for video feeds */
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.animate-fade-up { animation: fadeInUp 0.35s ease forwards; }
